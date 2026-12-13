@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貢寮國小路線</title>
+<style>
+body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#f7f5f0;color:#222;font-size:22px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:34px;margin:8px 0 4px}
+.date{color:#555;font-size:20px;margin-bottom:16px}
+.tabs{display:flex;gap:12px;margin:16px 0}
+.tabs button{flex:1;font-size:26px;padding:16px;border:2px solid #333;border-radius:14px;background:#fff;cursor:pointer}
+.tabs button.on{background:#1a5c3a;color:#fff;border-color:#1a5c3a}
+.step{background:#fff;border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.step h2{font-size:26px;margin:0 0 8px}
+.warn{background:#fff4e0;border-left:6px solid #e08a00;padding:12px 16px;border-radius:8px;margin-top:10px}
+.big{font-size:30px;font-weight:700}
+select{font-size:24px;padding:14px;width:100%;border-radius:12px;border:2px solid #333;background:#fff}
+ul{padding-left:1.2em}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>貢寮國小路線</h1>
+<div class="date">12 月 18 日星期五</div>
+<div class="tabs">
+<button id="tab-go" class="on" onclick="show('go')">去程</button>
+<button id="tab-back" onclick="show('back')">回程</button>
+</div>
+
+<section id="go">
+<div class="step"><h2>第一步：坐捷運</h2>
+<p>芝山站上車，坐紅線往<b>象山</b>方向，坐 8 站到台北車站下車，約 15 分鐘。</p>
+<div class="warn">不要坐反方向往淡水。建議 9 點半前在芝山站上車。</div></div>
+
+<div class="step"><h2>第二步：等朋友</h2>
+<p>台北車站下車後，跟著牌子坐電梯或手扶梯上到一樓大廳，走到<b>西三門</b>等朋友。約 10 點 5 分集合。</p>
+<div class="warn">找不到就問站務人員「西三門怎麼走」，不要自己繞。</div></div>
+
+<div class="step"><h2>第三步：坐火車</h2>
+<p>朋友到了之後，一起去地下層坐台鐵。看電子看板，找往宜蘭、蘇澳方向的<b>區間車</b>。刷悠遊卡進站就可以，不用買票劃位。全票 114 元。</p>
+<p>選火車班次：</p>
+<select id="train" onchange="pick()"></select>
+<p class="big" id="train-out"></p>
+<div class="warn" id="train-warn"></div>
+<div class="warn">只有區間車有停貢寮站，自強號和莒光號不停，不要上錯。早上沒有 10 點 5 分出發的車，10 點 5 分是集合時間。</div></div>
+
+<div class="step"><h2>第四步：到貢寮國小</h2>
+<p>貢寮站下車出站後，國小走路約 12 分鐘。公車班次很少，不建議等。</p>
+<p>建議直接坐計程車，幾分鐘就到，跟司機說「<b>貢寮國小，學苑街 7 號</b>」。</p></div>
+</section>
+
+<section id="back" class="hidden">
+<div class="step"><h2>第一步：回貢寮火車站</h2>
+<p>貢寮國小先坐計程車回貢寮火車站，或走路約 12 分鐘。</p></div>
+
+<div class="step"><h2>第二步：坐火車回台北</h2>
+<p>進站刷悠遊卡，坐往<b>台北、樹林</b>方向的區間車，約 80 到 95 分鐘到台北車站。</p>
+<p>下午貢寮出發班次：</p>
+<ul>
+<li>12 點 50 分</li><li>13 點 29 分</li><li>14 點 6 分</li><li>15 點 1 分</li>
+<li>16 點 15 分</li><li>16 點 46 分</li><li>17 點 30 分</li><li>17 點 53 分</li>
+</ul>
+<div class="warn">末班 22 點 3 分出發，23 點 23 分到台北。不要拖太晚。</div></div>
+
+<div class="step"><h2>第三步：坐捷運回家</h2>
+<p>台北車站換捷運紅線，往<b>淡水或北投</b>方向，坐 8 站回芝山站下車。</p>
+<div class="warn">不要坐到往象山方向，那是反的。</div></div>
+</section>
+
+<div class="step"><h2>三個提醒</h2>
+<ul>
+<li>悠遊卡先儲值夠，捷運加火車來回都要刷。</li>
+<li>貢寮的車班次少，錯過要等半小時到一小時。</li>
+<li>台北車站牌子看不懂就問人，站務人員和服務台都可以問。</li>
+</ul></div>
+</main>
+<script>
+var trains=[
+{n:"4148",d:"7 點 34 分",a:"9 點 0 分",early:true},
+{n:"4152",d:"7 點 50 分",a:"9 點 12 分",early:true},
+{n:"4162",d:"9 點 20 分",a:"11 點 11 分",early:true},
+{n:"4172",d:"10 點 48 分",a:"12 點 4 分",def:true},
+{n:"4178",d:"11 點 23 分",a:"12 點 39 分"},
+{n:"4182",d:"12 點 34 分",a:"13 點 48 分"},
+{n:"4188",d:"13 34 分",a:"15 點 4 分"}
+];
+trains[6].d="13 點 34 分";
+var sel=document.getElementById("train");
+trains.forEach(function(t,i){
+ var o=document.createElement("option");o.value=i;
+ o.textContent=t.d+"出發，區間 "+t.n+" 次"+(t.def?"（預設）":"");
+ if(t.def)o.selected=true;
+ sel.appendChild(o);
+});
+function pick(){
+ var t=trains[sel.value];
+ document.getElementById("train-out").textContent=t.d+" 台北出發 → "+t.a+" 到貢寮";
+ document.getElementById("train-warn").textContent=t.early?
+  "這一班在 10 點 5 分集合之前，要先跟朋友改集合時間。":
+  (t.def?"這是預設班次，集合後一起去月台剛剛好。":"這一班比預設晚，集合時間不用改，慢慢來就好。");
+}
+pick();
+function show(id){
+ document.getElementById("go").classList.toggle("hidden",id!=="go");
+ document.getElementById("back").classList.toggle("hidden",id!=="back");
+ document.getElementById("tab-go").classList.toggle("on",id==="go");
+ document.getElementById("tab-back").classList.toggle("on",id==="back");
+}
+</script>
+</body>
+</html>
